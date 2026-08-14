@@ -1,0 +1,11 @@
+# Claude Code Doorbell Routine
+name: PR Auto Reviewer
+trigger:
+  event: github.pull_request
+  filters:
+    actions: ["opened", "synchronize"]
+
+prompt: |
+  Perform an automated code review on the newly opened or synchronized PR.
+  Specifically inspect for off-by-one errors, missing null checks, or failing test suites.
+  Post a GitHub review comment flagging any identified bugs.

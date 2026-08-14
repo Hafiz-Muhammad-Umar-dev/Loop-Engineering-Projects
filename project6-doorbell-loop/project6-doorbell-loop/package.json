@@ -1,0 +1,8 @@
+{
+  "name": "project6-doorbell-loop",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node calculator.test.js"
+  }
+}

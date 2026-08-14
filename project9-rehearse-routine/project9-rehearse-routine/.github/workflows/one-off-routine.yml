@@ -1,0 +1,29 @@
+name: Project 9 One-Off Routine
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: 'File to process'
+        required: true
+        default: 'NOTES.md'
+
+jobs:
+  run-routine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run Routine Script
+        run: |
+          chmod +x scripts/routine-task.sh
+          ./scripts/routine-task.sh "${{ github.event.inputs.target_file }}"
+
+      - name: Commit Logs & Progress
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add progress.md
+          git commit -m "chore(routine): update run transcript" || exit 0
+          git push origin HEAD

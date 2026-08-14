@@ -1,0 +1,31 @@
+name: Daily Loop Scheduled Heartbeat
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-daily-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Execute Daily Loop
+        run: |
+          chmod +x scripts/run-daily-loop.sh
+          ./scripts/run-daily-loop.sh
+
+      - name: Commit & Push Progress Spine
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add progress.md budget.json
+          git commit -m "chore(loop): update daily execution spine" || exit 0
+          git push

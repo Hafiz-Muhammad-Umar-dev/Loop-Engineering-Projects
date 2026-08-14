@@ -1,0 +1,11 @@
+{
+  "name": "project8-daily-loop",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node calculator.test.js"
+  },
+  "dependencies": {
+    "lodash": "^4.17.20"
+  }
+}

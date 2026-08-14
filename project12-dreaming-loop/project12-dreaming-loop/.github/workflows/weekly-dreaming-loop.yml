@@ -1,0 +1,24 @@
+name: Project 12 - Weekly Dreaming Loop
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Every Sunday at midnight
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  dream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Execute Dreaming Loop
+        run: |
+          chmod +x scripts/dreaming-loop.sh
+          ./scripts/dreaming-loop.sh

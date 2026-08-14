@@ -1,0 +1,22 @@
+name: Routine B - API Triggered Follow-up
+
+on:
+  repository_dispatch:
+    types: [approve_draft]
+
+permissions:
+  contents: write
+
+jobs:
+  approve-and-execute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Routine B
+        run: |
+          chmod +x scripts/routine-b.sh
+          ./scripts/routine-b.sh "${{ github.event.client_payload.draft_branch }}"
